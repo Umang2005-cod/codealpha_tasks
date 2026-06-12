@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A premium, modern, interactive image gallery showcasing nature, animals, travel, technology, and food with advanced category filtering, instant search, and a beautiful responsive lightbox preview.">
+  <title>Aether Gallery — Modern Interactive Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header Section -->
+    <header>
+      <div class="title-container">
+        <h1 id="galleryTitle">AETHER GALLERY</h1>
+      </div>
+      <p class="subtitle" id="gallerySubtitle">A curated display of visual stories. Use the search bar and category tabs to explore the collection.</p>
+    </header>
+
+    <!-- Controls Panel: Combined Search and Filters -->
+    <section class="controls-panel" aria-label="Gallery Controls" id="controlsPanel">
+      <!-- Search Input Container -->
+      <div class="search-wrapper">
+        <input 
+          type="text" 
+          id="searchInput" 
+          class="search-input" 
+          placeholder="Search images by title..." 
+          aria-label="Search images by title"
+          autocomplete="off"
+        >
+        <!-- Search SVG Icon -->
+        <svg class="search-icon" viewBox="0 0 24 24" id="searchIconSvg">
+          <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+        <!-- Clear Search Button -->
+        <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Clear search">
+          <svg viewBox="0 0 24 24" style="width: 100%; height: 100%;">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Filters Wrapper -->
+      <div class="filter-tabs-wrapper">
+        <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter images by category">
+          <button type="button" class="filter-btn active" data-category="all" role="tab" aria-selected="true" id="filterBtnAll">All</button>
+          <button type="button" class="filter-btn" data-category="nature" role="tab" aria-selected="false" id="filterBtnNature">Nature</button>
+          <button type="button" class="filter-btn" data-category="animals" role="tab" aria-selected="false" id="filterBtnAnimals">Animals</button>
+          <button type="button" class="filter-btn" data-category="travel" role="tab" aria-selected="false" id="filterBtnTravel">Travel</button>
+          <button type="button" class="filter-btn" data-category="technology" role="tab" aria-selected="false" id="filterBtnTech">Technology</button>
+          <button type="button" class="filter-btn" data-category="food" role="tab" aria-selected="false" id="filterBtnFood">Food</button>
+        </div>
+
+        <!-- Dynamic Statistics Display -->
+        <div class="gallery-stats" id="galleryStats" aria-live="polite">
+          Showing <span id="displayedCount">0</span> of <span id="totalCount">0</span> images
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Grid Container -->
+    <main>
+      <div class="gallery-grid" id="galleryGrid" aria-label="Image Grid">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 Aether Gallery. Curated portfolio by <a href="#" id="portfolioLink">Umang Tiwari</a>.</p>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview Modal">
+    <!-- Close Button -->
+    <button type="button" class="lightbox-btn-close" id="lightboxClose" aria-label="Close Lightbox">
+      <svg viewBox="0 0 24 24" style="width: 1.5rem; height: 1.5rem;">
+        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+      </svg>
+    </button>
+
+    <!-- Navigation Previous -->
+    <button type="button" class="lightbox-control-btn lightbox-btn-prev" id="lightboxPrev" aria-label="Previous Image">
+      <svg viewBox="0 0 24 24" style="width: 1.75rem; height: 1.75rem;">
+        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+      </svg>
+    </button>
+
+    <!-- Modal Content Area -->
+    <div class="lightbox-content-wrapper" id="lightboxContent">
+      <div class="lightbox-image-box">
+        <img src="" alt="" class="lightbox-img" id="lightboxImg">
+      </div>
+
+      <!-- Info Details Panel -->
+      <div class="lightbox-info">
+        <div class="lightbox-meta">
+          <span class="category-tag" id="lightboxTag">Category</span>
+        </div>
+        <h2 class="lightbox-title" id="lightboxTitle">Image Title</h2>
+        <p class="lightbox-desc" id="lightboxDesc">Detailed descriptions will show up here dynamically.</p>
+      </div>
+    </div>
+
+    <!-- Navigation Next -->
+    <button type="button" class="lightbox-control-btn lightbox-btn-next" id="lightboxNext" aria-label="Next Image">
+      <svg viewBox="0 0 24 24" style="width: 1.75rem; height: 1.75rem;">
+        <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+      </svg>
+    </button>
+
+    <!-- Keyboard Shortcuts Overlay -->
+    <div class="lightbox-hints">
+      <div class="lightbox-key-hint">
+        <kbd>&larr;</kbd> <kbd>&rarr;</kbd> Navigate
+      </div>
+      <div class="lightbox-key-hint">
+        <kbd>ESC</kbd> Close
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

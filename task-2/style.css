@@ -1,0 +1,437 @@
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  /* Palette — deep-space dark theme */
+  --bg-start: #0f0c29;
+  --bg-mid:   #302b63;
+  --bg-end:   #24243e;
+
+  /* Glass card */
+  --glass-bg:      rgba(255, 255, 255, 0.06);
+  --glass-border:  rgba(255, 255, 255, 0.12);
+  --glass-shadow:  0 8px 32px rgba(0, 0, 0, 0.45);
+
+  /* Display */
+  --display-bg:    rgba(0, 0, 0, 0.35);
+
+  /* Button colours */
+  --btn-number-bg:    rgba(255, 255, 255, 0.08);
+  --btn-number-hover: rgba(255, 255, 255, 0.16);
+  --btn-number-text:  #e8e8f0;
+
+  --btn-operator-bg:    rgba(138, 96, 255, 0.35);
+  --btn-operator-hover: rgba(138, 96, 255, 0.55);
+  --btn-operator-text:  #d4b8ff;
+
+  --btn-equals-bg:     linear-gradient(135deg, #7c3aed, #a855f7);
+  --btn-equals-hover:  linear-gradient(135deg, #6d28d9, #9333ea);
+  --btn-equals-text:   #ffffff;
+
+  --btn-clear-bg:      rgba(239, 68, 68, 0.25);
+  --btn-clear-hover:   rgba(239, 68, 68, 0.45);
+  --btn-clear-text:    #fca5a5;
+
+  --btn-utility-bg:    rgba(255, 255, 255, 0.06);
+  --btn-utility-hover: rgba(255, 255, 255, 0.14);
+  --btn-utility-text:  #a5b4fc;
+
+  /* Typography */
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing */
+  --gap: 14px;
+  --radius-sm: 14px;
+  --radius-lg: 24px;
+
+  /* Transition */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-mid), var(--bg-end));
+  overflow: hidden;
+  position: relative;
+}
+
+/* ============================================================
+   ANIMATED BACKGROUND ORBS
+   ============================================================ */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-orb--1 {
+  width: 420px;
+  height: 420px;
+  background: #7c3aed;
+  top: -10%;
+  left: -8%;
+  animation: float-1 14s ease-in-out infinite alternate;
+}
+
+.bg-orb--2 {
+  width: 340px;
+  height: 340px;
+  background: #ec4899;
+  bottom: -8%;
+  right: -6%;
+  animation: float-2 18s ease-in-out infinite alternate;
+}
+
+.bg-orb--3 {
+  width: 260px;
+  height: 260px;
+  background: #06b6d4;
+  top: 50%;
+  left: 60%;
+  animation: float-3 16s ease-in-out infinite alternate;
+}
+
+@keyframes float-1 {
+  to { transform: translate(60px, 80px) scale(1.15); }
+}
+@keyframes float-2 {
+  to { transform: translate(-50px, -70px) scale(1.1); }
+}
+@keyframes float-3 {
+  to { transform: translate(-80px, -40px) scale(0.9); }
+}
+
+/* ============================================================
+   CONTAINER
+   ============================================================ */
+.container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ============================================================
+   CALCULATOR CARD — glassmorphism
+   ============================================================ */
+.calculator {
+  width: 100%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 22px;
+  animation: card-enter 0.6s var(--ease) both;
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ============================================================
+   DISPLAY
+   ============================================================ */
+.display {
+  background: var(--display-bg);
+  border-radius: var(--radius-sm);
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.display__expression {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.45);
+  min-height: 1.4em;
+  word-break: break-all;
+  text-align: right;
+  transition: color 0.3s var(--ease);
+}
+
+.display__current {
+  font-size: 2.6rem;
+  font-weight: 600;
+  color: #f0f0ff;
+  line-height: 1.2;
+  word-break: break-all;
+  text-align: right;
+  transition: font-size 0.25s var(--ease), color 0.3s var(--ease);
+}
+
+/* Shrink large numbers */
+.display__current.shrink {
+  font-size: 1.8rem;
+}
+
+/* Error state */
+.display__current.error {
+  color: #f87171;
+  font-size: 1.6rem;
+}
+
+/* ============================================================
+   BUTTON GRID
+   ============================================================ */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+
+/* ============================================================
+   INDIVIDUAL BUTTON
+   ============================================================ */
+.btn {
+  font-family: var(--font);
+  font-size: 1.35rem;
+  font-weight: 500;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  padding: 18px 0;
+  transition:
+    background 0.2s var(--ease),
+    transform 0.15s var(--ease),
+    box-shadow 0.2s var(--ease);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ripple pseudo-element */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--ripple-x, 50%) var(--ripple-y, 50%), rgba(255, 255, 255, 0.35), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+}
+
+.btn.ripple::after {
+  opacity: 1;
+}
+
+/* Press animation */
+.btn:active {
+  transform: scale(0.93);
+}
+
+/* --- Number buttons --- */
+.btn--number {
+  background: var(--btn-number-bg);
+  color: var(--btn-number-text);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.btn--number:hover,
+.btn--number:focus-visible {
+  background: var(--btn-number-hover);
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.05);
+}
+
+/* --- Operator buttons --- */
+.btn--operator {
+  background: var(--btn-operator-bg);
+  color: var(--btn-operator-text);
+  font-size: 1.5rem;
+  border: 1px solid rgba(138, 96, 255, 0.2);
+}
+.btn--operator:hover,
+.btn--operator:focus-visible {
+  background: var(--btn-operator-hover);
+  box-shadow: 0 0 20px rgba(138, 96, 255, 0.25);
+}
+
+/* Active operator highlight */
+.btn--operator.active {
+  background: rgba(138, 96, 255, 0.65);
+  box-shadow: 0 0 24px rgba(138, 96, 255, 0.4);
+}
+
+/* --- Equals button --- */
+.btn--equals {
+  background: var(--btn-equals-bg);
+  color: var(--btn-equals-text);
+  font-size: 1.5rem;
+  font-weight: 700;
+  border: none;
+}
+.btn--equals:hover,
+.btn--equals:focus-visible {
+  background: var(--btn-equals-hover);
+  box-shadow: 0 0 24px rgba(124, 58, 237, 0.45);
+}
+
+/* --- Clear button --- */
+.btn--clear {
+  background: var(--btn-clear-bg);
+  color: var(--btn-clear-text);
+  font-weight: 600;
+  border: 1px solid rgba(239, 68, 68, 0.15);
+}
+.btn--clear:hover,
+.btn--clear:focus-visible {
+  background: var(--btn-clear-hover);
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.2);
+}
+
+/* --- Utility buttons (backspace, %) --- */
+.btn--utility {
+  background: var(--btn-utility-bg);
+  color: var(--btn-utility-text);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.btn--utility:hover,
+.btn--utility:focus-visible {
+  background: var(--btn-utility-hover);
+  box-shadow: 0 0 14px rgba(165, 180, 252, 0.15);
+}
+
+/* --- Wide button (0) --- */
+.btn--wide {
+  grid-column: span 2;
+}
+
+/* ============================================================
+   KEYBOARD HINT
+   ============================================================ */
+.hint {
+  margin-top: 18px;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.04em;
+  animation: fade-in 1.2s var(--ease) 0.6s both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ============================================================
+   FOCUS STYLES (accessibility)
+   ============================================================ */
+.btn:focus-visible {
+  outline: 2px solid rgba(168, 85, 247, 0.7);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 480px) {
+  .container {
+    padding: 12px;
+    max-width: 100%;
+  }
+
+  .calculator {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .display {
+    padding: 16px 18px;
+    min-height: 95px;
+  }
+
+  .display__current {
+    font-size: 2.2rem;
+  }
+
+  .btn {
+    padding: 16px 0;
+    font-size: 1.2rem;
+    border-radius: 12px;
+  }
+
+  .btn--operator,
+  .btn--equals {
+    font-size: 1.35rem;
+  }
+
+  .buttons {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .display__current {
+    font-size: 1.8rem;
+  }
+
+  .btn {
+    padding: 14px 0;
+    font-size: 1.1rem;
+  }
+
+  .buttons {
+    gap: 8px;
+  }
+}
+
+/* Tablet / larger screens */
+@media (min-width: 768px) {
+  .calculator {
+    padding: 28px;
+  }
+
+  .display {
+    padding: 24px 28px;
+    min-height: 120px;
+  }
+
+  .display__current {
+    font-size: 2.8rem;
+  }
+
+  .btn {
+    padding: 20px 0;
+    font-size: 1.4rem;
+  }
+}

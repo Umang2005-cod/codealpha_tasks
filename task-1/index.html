@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="player">
+            <div class="album-art" id="albumArt">🎵</div>
+
+            <div class="song-info">
+                <div class="song-title" id="songTitle">Select a song</div>
+                <div class="song-artist" id="songArtist">No artist</div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <div class="time-display">
+                    <span id="currentTime">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="prevBtn" title="Previous">⏮</button>
+                <button class="play-btn" id="playBtn" title="Play">▶</button>
+                <button id="nextBtn" title="Next">⏭</button>
+            </div>
+
+            <div class="volume-container">
+                <span>🔊</span>
+                <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="70">
+                <span id="volumeValue">70%</span>
+            </div>
+        </div>
+
+        <div class="playlist-container">
+            <div class="playlist-title">Playlist</div>
+            <ul class="playlist" id="playlist"></ul>
+            
+            <div class="autoplay-toggle">
+                <span>Autoplay</span>
+                <div class="toggle-switch" id="autoplayToggle">
+                    <div class="toggle-slider"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
